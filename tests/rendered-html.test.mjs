@@ -2,13 +2,16 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render() {
+async function render(pathname = "/") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
+  workerUrl.searchParams.set(
+    "test",
+    `${pathname.replaceAll("/", "-")}-${process.pid}-${Date.now()}`,
+  );
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("https://alessiogarofalo.it/", {
+    new Request(`https://alessiogarofalo.it${pathname}`, {
       headers: {
         accept: "text/html",
         host: "alessiogarofalo.it",
@@ -27,44 +30,71 @@ async function render() {
   );
 }
 
-test("server-renders the recreated personal site with card trading", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+test("server-renders a real multi-page personal website", async () => {
+  const paths = [
+    "/",
+    "/experience",
+    "/contact",
+    "/art-store",
+    "/dragon-ball-store",
+    "/portfolio/le-cinque-vele",
+    "/portfolio/bankube",
+    "/portfolio/esercito",
+    "/portfolio/giuseppe-porisini",
+    "/portfolio/amazon",
+    "/portfolio/neom",
+  ];
 
-  const html = await response.text();
-  assert.match(html, /<title>Alessio Garofalo — Creative Entrepreneur<\/title>/i);
-  assert.match(html, /Hi, I&#x27;m/);
-  assert.match(html, /About Myself/);
-  assert.match(html, /My Portfolio/);
-  assert.match(html, /Dragon Ball Cards/);
-  assert.match(html, /Capsule Capital/);
-  assert.match(html, /Cards for sale/);
-  assert.match(html, /Trade/);
-  assert.match(html, /Official card database/);
-  assert.match(html, /instagram\.com\/capsulecapital/);
-  assert.match(html, /Freedom/);
-  assert.match(html, /muse/);
-  assert.match(html, /alessio\.garofalo@icloud\.com/);
-  assert.match(html, /https:\/\/alessiogarofalo\.it\/og-v2\.png/);
-  assert.doesNotMatch(html, /Scarlet &amp; Violet|Request this order|preview catalog/);
-  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton|Your site is taking shape/);
+  for (const pathname of paths) {
+    const response = await render(pathname);
+    assert.equal(response.status, 200, `${pathname} should render`);
+    assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+  }
 });
 
-test("ships the original-site assets and matching social card", async () => {
-  const [page, styles, layout, favicon, og] = await Promise.all([
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+test("home links to internal project pages and restores social profiles", async () => {
+  const response = await render("/");
+  const html = await response.text();
+
+  assert.match(html, /<title>Alessio Garofalo — Creative Entrepreneur<\/title>/i);
+  assert.match(html, /I turn ambitious/);
+  assert.match(html, /href="\/experience"/);
+  assert.match(html, /href="\/dragon-ball-store"/);
+  assert.match(html, /href="\/art-store"/);
+  assert.match(html, /href="\/portfolio\/bankube"/);
+  assert.match(html, /instagram\.com\/the_dreams_weaver/);
+  assert.match(html, /linkedin\.com\/in\/alessiogarofalo1985/);
+  assert.match(html, /facebook\.com\/Alessiogarofalo1985/);
+  assert.doesNotMatch(html, /weebly\.com\/(?:bankube|amazon|neom|esercito)/);
+});
+
+test("dedicated Dragon Ball store includes catalog and purchase flow", async () => {
+  const response = await render("/dragon-ball-store");
+  const html = await response.text();
+
+  assert.match(html, /Power up/);
+  assert.match(html, /Cards in focus/);
+  assert.match(html, /Son Goku/);
+  assert.match(html, /Gotenks/);
+  assert.match(html, /Three steps/);
+  assert.match(html, /official card database/i);
+  assert.match(html, /instagram\.com\/capsulecapital/);
+});
+
+test("ships local legacy, gallery and card assets", async () => {
+  const [styles, layout, legacy, art, card, og] = await Promise.all([
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../public/favicon.svg", import.meta.url), "utf8"),
-    access(new URL("../public/og-v2.png", import.meta.url)),
+    access(new URL("../public/images/legacy/neom-hero.jpeg", import.meta.url)),
+    access(new URL("../public/images/art/art-35.jpeg", import.meta.url)),
+    access(new URL("../public/images/cards/FB07-010.webp", import.meta.url)),
+    access(new URL("../public/og.png", import.meta.url)),
   ]);
 
   assert.match(styles, /hero-old\.jpg/);
-  assert.match(page, /Dragon Ball Cards/);
   assert.match(layout, /summary_large_image/);
-  assert.match(favicon, /#1f75d6/);
-  assert.doesNotMatch(page, /requestOrder|cart-drawer|product-grid/);
-  assert.doesNotMatch(page + layout, /SkeletonPreview|Starter Project|codex-preview/);
+  assert.equal(legacy, undefined);
+  assert.equal(art, undefined);
+  assert.equal(card, undefined);
   assert.equal(og, undefined);
 });

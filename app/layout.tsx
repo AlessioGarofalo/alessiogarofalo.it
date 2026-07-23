@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
-import { Montserrat, Roboto } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  variable: "--font-heading",
+const display = Cormorant_Garamond({
+  variable: "--font-display",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
-const roboto = Roboto({
-  variable: "--font-body",
+const sans = Manrope({
+  variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,41 +23,34 @@ export async function generateMetadata(): Promise<Metadata> {
   const origin = `${protocol}://${host}`;
   const title = "Alessio Garofalo — Creative Entrepreneur";
   const description =
-    "The personal website of Alessio Garofalo: creative entrepreneur, strategist, artist and trading-card collector.";
+    "Ideas, ventures, technology, art and Capsule Capital — the personal website of Alessio Garofalo.";
 
   return {
     metadataBase: new URL(origin),
     title,
     description,
-    icons: {
-      icon: "/favicon.svg",
-      shortcut: "/favicon.svg",
-    },
+    icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
     openGraph: {
       title,
       description,
       type: "website",
-      images: [{ url: new URL("/og-v2.png", origin), width: 1792, height: 933 }],
+      images: [{ url: new URL("/og.png", origin), width: 1600, height: 900 }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [new URL("/og-v2.png", origin)],
+      images: [new URL("/og.png", origin)],
     },
   };
 }
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${montserrat.variable} ${roboto.variable}`}>
-        {children}
-      </body>
+      <body className={`${display.variable} ${sans.variable}`}>{children}</body>
     </html>
   );
 }
