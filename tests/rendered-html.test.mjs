@@ -40,7 +40,6 @@ test("server-renders a real multi-page personal website", async () => {
     "/portfolio/le-cinque-vele",
     "/portfolio/bankube",
     "/portfolio/esercito",
-    "/portfolio/giuseppe-porisini",
     "/portfolio/amazon",
     "/portfolio/neom",
   ];
@@ -56,12 +55,15 @@ test("home links to internal project pages and restores social profiles", async 
   const response = await render("/");
   const html = await response.text();
 
-  assert.match(html, /<title>Alessio Garofalo — Creative Entrepreneur<\/title>/i);
+  assert.match(html, /<title>Alessio Garofalo \| Creative Entrepreneur<\/title>/i);
   assert.match(html, /I turn ambitious/);
   assert.match(html, /href="\/experience"/);
   assert.match(html, /href="\/dragon-ball-store"/);
   assert.match(html, /href="\/art-store"/);
   assert.match(html, /href="\/portfolio\/bankube"/);
+  assert.match(html, /Rabbit Hole Technologies/);
+  assert.doesNotMatch(html, /Giuseppe Porisini/i);
+  assert.doesNotMatch(html, /[—–]/);
   assert.match(html, /instagram\.com\/the_dreams_weaver/);
   assert.match(html, /linkedin\.com\/in\/alessiogarofalo1985/);
   assert.match(html, /facebook\.com\/Alessiogarofalo1985/);
@@ -74,11 +76,26 @@ test("dedicated Dragon Ball store includes catalog and purchase flow", async () 
 
   assert.match(html, /Power up/);
   assert.match(html, /Cards in focus/);
-  assert.match(html, /Son Goku/);
-  assert.match(html, /Gotenks/);
+  assert.match(html, /Son Goten/);
+  assert.match(html, /Piccolo Ultra Alternate Art/);
+  assert.match(html, /PSA Gem Mint 10/);
+  assert.match(html, /actual cards/i);
   assert.match(html, /Three steps/);
   assert.match(html, /official card database/i);
   assert.match(html, /instagram\.com\/capsulecapital/);
+  assert.doesNotMatch(html, /[—–]/);
+});
+
+test("experience includes current leadership, advisory and founder chapters", async () => {
+  const response = await render("/experience");
+  const html = await response.text();
+
+  assert.match(html, /STRIKFORNATO/);
+  assert.match(html, /Mondéjàvu/);
+  assert.match(html, /AGCC/);
+  assert.match(html, /Robot\.com/);
+  assert.match(html, /Rabbit Hole Technologies/);
+  assert.doesNotMatch(html, /[—–]/);
 });
 
 test("ships local legacy, gallery and card assets", async () => {
@@ -87,7 +104,12 @@ test("ships local legacy, gallery and card assets", async () => {
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     access(new URL("../public/images/legacy/neom-hero.jpeg", import.meta.url)),
     access(new URL("../public/images/art/art-35.jpeg", import.meta.url)),
-    access(new URL("../public/images/cards/FB07-010.webp", import.meta.url)),
+    access(
+      new URL(
+        "../public/images/cards/for-sale/02-piccolo-sb02-043-psa10.jpeg",
+        import.meta.url,
+      ),
+    ),
     access(new URL("../public/og.png", import.meta.url)),
   ]);
 

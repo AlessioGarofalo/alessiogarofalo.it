@@ -11,7 +11,7 @@ export default function ArtStorePage() {
         intro="Every piece is an original. I do not follow a single style; I paint because it is the place where rules stop mattering."
       />
       <section className="gallery-toolbar">
-        <p>{artworks.length} original works · Acrylic on canvas · 2018—2019</p>
+        <p>{artworks.length} original works · Acrylic on canvas · 2018 to 2019</p>
         <TextLink href="mailto:alessio.garofalo@icloud.com?subject=Art enquiry">
           Ask about a painting
         </TextLink>

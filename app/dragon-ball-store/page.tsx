@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -47,13 +46,22 @@ export default function DragonBallStorePage() {
         </div>
         <div className="capsule-hero__cards" aria-label="Featured Dragon Ball cards">
           <div className="floating-card floating-card--one">
-            <img src="/images/cards/FB07-010.webp" alt="Son Goku DA card" />
+            <img
+              src="/images/cards/for-sale/02-piccolo-sb02-043-psa10.jpeg"
+              alt="Piccolo Ultra Alternate Art PSA 10 card for sale"
+            />
           </div>
           <div className="floating-card floating-card--two">
-            <img src="/images/cards/SB02-008.webp" alt="Son Gohan Childhood card" />
+            <img
+              src="/images/cards/for-sale/03-energy-marker-e10-psa10.jpeg"
+              alt="Championship Energy Marker E-10 PSA 10 card for sale"
+            />
           </div>
           <div className="floating-card floating-card--three">
-            <img src="/images/cards/SB01-012.webp" alt="Cell card" />
+            <img
+              src="/images/cards/for-sale/08-energy-marker-e08-psa10.jpeg"
+              alt="Championship Energy Marker E-08 PSA 10 card for sale"
+            />
           </div>
           <div className="power-disc power-disc--one" />
           <div className="power-disc power-disc--two" />
@@ -74,9 +82,9 @@ export default function DragonBallStorePage() {
             <h2>Cards in focus.</h2>
           </div>
           <p>
-            Stock moves quickly. The cards below represent the current Capsule
-            Capital selection; message me to confirm availability, condition
-            and price before purchasing.
+            These are photos of the actual cards in my Capsule Capital
+            selection. Stock moves quickly, so message me to confirm
+            availability, condition and price before purchasing.
           </p>
         </div>
         <div className="catalog-filters" aria-label="Catalog categories">
@@ -88,15 +96,28 @@ export default function DragonBallStorePage() {
         </div>
         <div className="card-product-grid">
           {cardSelection.map((card, index) => (
-            <article className="card-product" key={card.code}>
-              <div className="card-product__visual">
+            <article className="card-product" key={card.id}>
+              <div className="card-product__visual card-product__visual--photo">
                 <span className="availability">Check availability</span>
-                <img src={card.image} alt={`${card.name} ${card.code}`} />
+                <a
+                  className="card-product__image-link"
+                  href={card.image}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open the full-resolution photo of ${card.name}`}
+                >
+                  <img
+                    src={card.image}
+                    alt={`${card.name} ${card.code}, actual card for sale`}
+                    loading={index < 3 ? "eager" : "lazy"}
+                  />
+                </a>
               </div>
               <div className="card-product__copy">
                 <div>
-                  <p>{card.code} · {card.color}</p>
+                  <p>{card.code}</p>
                   <h3>{card.name}</h3>
+                  <span className="product-detail">{card.details}</span>
                 </div>
                 <a
                   href={`${socialLinks.capsule}?hl=en`}
@@ -112,9 +133,9 @@ export default function DragonBallStorePage() {
           ))}
         </div>
         <p className="catalog-disclaimer">
-          Card imagery identifies official Fusion World cards. Final stock,
-          language, variant, condition and price are confirmed directly before
-          every deal.
+          Every listing uses a real photo from this collection. Final
+          availability, language, variant, condition and price are confirmed
+          directly before every deal.
         </p>
       </section>
 

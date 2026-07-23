@@ -56,12 +56,44 @@ export default function Home() {
             <p>
               Golden Boy, military leader, manager, strategic consultant and
               serial entrepreneur. There is one thing I have always been very
-              good at: ideas — finding them, challenging them and giving them a
+              good at: ideas. Finding them, challenging them and giving them a
               way into the world.
             </p>
           </div>
           <blockquote>“Born to fly, fancy to join?”</blockquote>
           <TextLink href="/experience">Read my story</TextLink>
+        </div>
+      </section>
+
+      <section className="leadership-feature">
+        <div className="leadership-feature__intro">
+          <p className="eyebrow light">Now</p>
+          <h2>Transform.<br />Advise.<br />Build.</h2>
+          <p>
+            My current work connects defence transformation, venture capital,
+            physical AI and new company creation.
+          </p>
+          <TextLink href="/experience" light>
+            Explore the full experience
+          </TextLink>
+        </div>
+        <div className="leadership-feature__roles">
+          {[
+            ["STRIKFORNATO", "Chief Transformation Officer", "NATO · Current"],
+            ["AGCC", "Board Advisor", "Advanced technology ventures"],
+            ["Robot.com", "Board Advisor", "Physical AI & autonomous robotics"],
+            ["Rabbit Hole Technologies", "Founder", "Venture studio"],
+          ].map(([company, role, context], index) => (
+            <Link href="/experience" key={company}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <p>{context}</p>
+                <h3>{company}</h3>
+                <h4>{role}</h4>
+              </div>
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -72,8 +104,8 @@ export default function Home() {
             <h2>Different worlds.<br />One restless mind.</h2>
           </div>
           <p>
-            Technology, hospitality, finance, defence, photography and
-            future cities. Each project now has its own page — right here.
+            Technology, hospitality, finance, defence and future cities.
+            Each project has its own page right here.
           </p>
         </div>
 
@@ -120,10 +152,16 @@ export default function Home() {
       <section className="store-feature">
         <div className="store-feature__visual">
           <div className="feature-card feature-card--one">
-            <img src="/images/cards/FB07-010.webp" alt="Son Goku Fusion World card" />
+            <img
+              src="/images/cards/for-sale/02-piccolo-sb02-043-psa10.jpeg"
+              alt="Piccolo Ultra Alternate Art PSA 10 card for sale"
+            />
           </div>
           <div className="feature-card feature-card--two">
-            <img src="/images/cards/SB02-022.webp" alt="Gotenks Fusion World card" />
+            <img
+              src="/images/cards/for-sale/03-energy-marker-e10-psa10.jpeg"
+              alt="Championship Energy Marker E-10 PSA 10 card for sale"
+            />
           </div>
           <div className="capsule-orbit">
             <span>CC</span>

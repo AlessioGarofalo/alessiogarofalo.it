@@ -417,6 +417,97 @@ textarea {
   font-style: italic;
 }
 
+.leadership-feature {
+  display: grid;
+  grid-template-columns: minmax(330px, .75fr) minmax(0, 1.25fr);
+  background: var(--ink);
+  color: white;
+}
+
+.leadership-feature__intro {
+  padding: clamp(85px, 9vw, 140px) clamp(28px, 6vw, 95px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.leadership-feature__intro h2 {
+  margin: 28px 0 32px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(64px, 7.5vw, 112px);
+  font-weight: 500;
+  line-height: .78;
+  letter-spacing: -.05em;
+}
+
+.leadership-feature__intro > p:not(.eyebrow) {
+  max-width: 460px;
+  margin: 0 0 38px;
+  color: rgba(255,255,255,.62);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.leadership-feature__roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-left: 1px solid rgba(255,255,255,.16);
+}
+
+.leadership-feature__roles > a {
+  min-height: 330px;
+  padding: 30px;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 22px;
+  align-items: end;
+  border-right: 1px solid rgba(255,255,255,.16);
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.leadership-feature__roles > a:hover {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.leadership-feature__roles > a > span,
+.leadership-feature__roles p {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.leadership-feature__roles p {
+  margin: 0 0 15px;
+  color: rgba(255,255,255,.52);
+}
+
+.leadership-feature__roles > a:hover p {
+  color: rgba(18,18,18,.58);
+}
+
+.leadership-feature__roles h3 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(30px, 3vw, 45px);
+  font-weight: 500;
+  line-height: .95;
+}
+
+.leadership-feature__roles h4 {
+  margin: 10px 0 0;
+  font-size: 10px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.leadership-feature__roles svg {
+  align-self: start;
+}
+
 .selected-work {
   padding: clamp(90px, 11vw, 165px) clamp(24px, 4.5vw, 74px);
   background: white;
@@ -456,10 +547,6 @@ textarea {
 .work-card {
   grid-column: span 6;
   display: block;
-}
-
-.work-card--2 {
-  transform: translateY(88px);
 }
 
 .work-card__image {
@@ -608,14 +695,22 @@ textarea {
 
 .feature-card {
   width: min(30vw, 290px);
+  aspect-ratio: 3 / 4;
   position: absolute;
   z-index: 2;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 14px;
+  background: #06182c;
   filter: drop-shadow(0 38px 25px rgba(0,0,0,.36));
 }
 
 .feature-card img {
   width: 100%;
-  border-radius: 12px;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
 }
 
 .feature-card--one {
@@ -847,6 +942,122 @@ textarea {
   color: white;
 }
 
+.current-experience {
+  padding: clamp(88px, 10vw, 150px) clamp(28px, 6vw, 100px);
+  display: grid;
+  grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr);
+  gap: clamp(55px, 8vw, 130px);
+  background: var(--ink);
+  color: white;
+}
+
+.current-experience__heading {
+  align-self: start;
+  position: sticky;
+  top: 100px;
+}
+
+.current-experience__heading h2,
+.career-heading h2 {
+  margin: 28px 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(58px, 7vw, 100px);
+  font-weight: 500;
+  line-height: .86;
+  letter-spacing: -.045em;
+}
+
+.current-experience__heading > p:last-child {
+  max-width: 430px;
+  margin: 0;
+  color: rgba(255,255,255,.62);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.current-role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,.18);
+}
+
+.current-role-card {
+  min-height: 360px;
+  padding: 30px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #151515;
+  color: white;
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.current-role-card:hover {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+.current-role-card > span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.current-role-card > svg {
+  position: absolute;
+  top: 27px;
+  right: 27px;
+}
+
+.current-role-card > p {
+  margin: auto 0 12px;
+  color: rgba(255,255,255,.5);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.current-role-card:hover > p {
+  color: rgba(18,18,18,.65);
+}
+
+.current-role-card h3 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(31px, 3vw, 45px);
+  font-weight: 500;
+  line-height: .95;
+}
+
+.current-role-card h4 {
+  margin: 10px 0 24px;
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.current-role-card > div {
+  color: rgba(255,255,255,.62);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.current-role-card:hover > div {
+  color: rgba(18,18,18,.72);
+}
+
+.career-heading {
+  padding: clamp(90px, 10vw, 145px) clamp(28px, 6vw, 100px) 25px;
+  background: white;
+}
+
+.career-heading h2 {
+  max-width: 900px;
+  margin-bottom: 0;
+}
+
 .timeline {
   padding: 30px clamp(28px, 6vw, 100px) 110px;
   background: white;
@@ -900,6 +1111,10 @@ textarea {
 
 .timeline-row:hover > svg {
   transform: translate(4px,-4px);
+}
+
+.timeline-row--static {
+  grid-template-columns: 140px 1fr 1.2fr;
 }
 
 .experience-details {
@@ -1547,14 +1762,22 @@ textarea {
 
 .floating-card {
   width: min(27vw, 285px);
+  aspect-ratio: 3 / 4;
   position: absolute;
   z-index: 2;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 14px;
+  background: #06182c;
   filter: drop-shadow(0 30px 20px rgba(0,0,0,.42));
 }
 
 .floating-card img {
   width: 100%;
-  border-radius: 12px;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
 }
 
 .floating-card--one {
@@ -1717,6 +1940,36 @@ textarea {
   transition: transform 350ms ease;
 }
 
+.card-product__visual--photo {
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  background: #0a1825;
+}
+
+.card-product__visual--photo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 0;
+  filter: none;
+  image-rendering: auto;
+}
+
+.card-product__image-link {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: zoom-in;
+}
+
+.card-product:hover .card-product__visual--photo img {
+  transform: scale(1.012);
+}
+
 .card-product:hover .card-product__visual img {
   transform: translateY(-5px) rotate(1deg);
 }
@@ -1757,6 +2010,14 @@ textarea {
   font-family: var(--font-display), Georgia, serif;
   font-size: 26px;
   font-weight: 600;
+}
+
+.product-detail {
+  margin-top: 8px;
+  display: block;
+  color: #5c6872;
+  font-size: 10px;
+  line-height: 1.5;
 }
 
 .card-product__copy a {
@@ -1969,8 +2230,25 @@ textarea {
     grid-template-columns: 1fr;
   }
 
+  .leadership-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .leadership-feature__roles {
+    border-top: 1px solid rgba(255,255,255,.16);
+    border-left: 0;
+  }
+
   .store-feature__visual {
     min-height: 650px;
+  }
+
+  .current-experience {
+    grid-template-columns: 1fr;
+  }
+
+  .current-experience__heading {
+    position: static;
   }
 
   .timeline-row {
@@ -2052,6 +2330,14 @@ textarea {
     grid-template-columns: 1fr;
   }
 
+  .leadership-feature__roles {
+    grid-template-columns: 1fr;
+  }
+
+  .leadership-feature__roles > a {
+    min-height: 260px;
+  }
+
   .home-about__portrait {
     width: 88%;
   }
@@ -2077,10 +2363,6 @@ textarea {
 
   .work-card {
     margin-bottom: 52px;
-  }
-
-  .work-card--2 {
-    transform: none;
   }
 
   .experience-strip {
@@ -2112,6 +2394,39 @@ textarea {
 
   .store-feature__copy h2 {
     font-size: 88px;
+  }
+
+  .current-experience {
+    padding: 85px 22px;
+  }
+
+  .current-role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .current-role-card {
+    min-height: 315px;
+  }
+
+  .career-heading {
+    padding: 85px 22px 20px;
+  }
+
+  .timeline-row,
+  .timeline-row--static {
+    grid-template-columns: 1fr auto;
+    gap: 15px 24px;
+  }
+
+  .timeline-period,
+  .timeline-row > div,
+  .timeline-row > p {
+    grid-column: 1;
+  }
+
+  .timeline-row > svg {
+    grid-column: 2;
+    grid-row: 1 / 4;
   }
 
   .art-feature {

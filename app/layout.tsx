@@ -21,9 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("host") ?? "alessiogarofalo.it";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
   const origin = `${protocol}://${host}`;
-  const title = "Alessio Garofalo — Creative Entrepreneur";
+  const title = "Alessio Garofalo | Creative Entrepreneur";
   const description =
-    "Ideas, ventures, technology, art and Capsule Capital — the personal website of Alessio Garofalo.";
+    "Ideas, ventures, technology, art and Capsule Capital. The personal website of Alessio Garofalo.";
 
   return {
     metadataBase: new URL(origin),
