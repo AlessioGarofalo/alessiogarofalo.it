@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Montserrat, Roboto } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const montserrat = Montserrat({
+  variable: "--font-heading",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const roboto = Roboto({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
@@ -18,9 +18,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("host") ?? "alessiogarofalo.it";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
   const origin = `${protocol}://${host}`;
-  const title = "Alessio Garofalo — TCG Store, Art & Ideas";
+  const title = "Alessio Garofalo — Creative Entrepreneur";
   const description =
-    "A collector-first TCG storefront and creative studio by Alessio Garofalo.";
+    "The personal website of Alessio Garofalo: creative entrepreneur, strategist, artist and trading-card collector.";
 
   return {
     metadataBase: new URL(origin),
@@ -34,13 +34,13 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       type: "website",
-      images: [{ url: new URL("/og.png", origin), width: 1792, height: 933 }],
+      images: [{ url: new URL("/og-v2.png", origin), width: 1792, height: 933 }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [new URL("/og.png", origin)],
+      images: [new URL("/og-v2.png", origin)],
     },
   };
 }
@@ -52,7 +52,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body className={`${montserrat.variable} ${roboto.variable}`}>
         {children}
       </body>
     </html>
